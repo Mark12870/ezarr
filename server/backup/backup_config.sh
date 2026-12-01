@@ -1,10 +1,10 @@
 #!/bin/bash
 # Backs up the app configs (ROOT_DIR/config) and .env into ONE archive, replacing the
 # previous one: <ROOT_DIR>/data/media/.ezarr-backup/ezarr-config.tar.zst (root-only).
-# With a separate media disk (see server/README.md) the backup survives a system disk failure.
+# With a separate media disk (see server/setup.md) the backup survives a system disk failure.
 # Running containers are stopped during the copy so the app databases are consistent
 # (usually under a minute), then started again - also when the backup fails.
-# Run as root, via the ezarr-backup systemd timer (see server/README.md).
+# Run as root, via the ezarr-backup systemd timer (see server/setup.md).
 set -euo pipefail
 umask 077
 EZARR_DIR="$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)"

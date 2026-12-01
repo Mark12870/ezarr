@@ -7,7 +7,7 @@ Docker Compose media stack (based on [Luctia/ezarr](https://github.com/Luctia/ez
 Goal: the Ubuntu server's configuration is reproducible from this repo.
 
 - Every host-level config (systemd units, cron, apt/unattended-upgrades, sysctl, network, etc.) goes into `server/` and reaches the server only through `server/install.sh`. The script is idempotent and fills in paths/user; extend it for each new config.
-- Give each config a row in the table in `server/README.md`.
+- Give each config a row in the table in `server/setup.md`.
 
 ## Secrets
 

@@ -2,7 +2,7 @@
 # bus number, which changes when disks/cards are added (wlp<N>s0).
 # Assumes the server has exactly one WiFi card.
 # The WiFi connection itself (SSID/password) is configured in the server's own
-# netplan file under the key "wifi0" - see server/README.md.
+# netplan file under the key "wifi0" - see server/setup.md.
 [Match]
 Type=wlan
 

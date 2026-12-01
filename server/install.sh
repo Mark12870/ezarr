@@ -28,7 +28,7 @@ fi
 
 # --- Network: fixed WiFi name, ethernet optional, boot waits for WiFi ---
 # No credentials here: the WiFi connection (SSID/password) stays in the server's own
-# netplan file, under the key "wifi0" (see server/README.md).
+# netplan file, under the key "wifi0" (see server/setup.md).
 # Not applied live (renaming the interface would drop the connection); takes effect on reboot.
 NETDIR="$EZARR_DIR/server/network"
 LINK_DST=/etc/systemd/network/10-ezarr-wifi.link
@@ -64,11 +64,11 @@ if echo " $WIFI_KEYS " | grep -q " wifi0 "; then
   install_if_changed "$NETDIR/wait-online-wifi.conf" "$WAIT_DST" 644
   OTHER_WIFI="$(echo "$WIFI_KEYS" | tr ' ' '\n' | { grep -vE '^(wifi0)?$' || true; } | tr '\n' ' ')"
   if [ -n "$OTHER_WIFI" ]; then
-    echo "!! netplan still defines other WiFi entries: $OTHER_WIFI- remove them (see server/README.md)"
+    echo "!! netplan still defines other WiFi entries: $OTHER_WIFI- remove them (see server/setup.md)"
   fi
 else
   echo "!! netplan has no WiFi entry 'wifi0' (found: ${WIFI_KEYS:-none})."
-  echo "!! Skipping the WiFi rename. Do the one-time manual step in server/README.md, then re-run this script."
+  echo "!! Skipping the WiFi rename. Do the one-time manual step in server/setup.md, then re-run this script."
   if [ -f "$LINK_DST" ]; then
     echo "!! DANGER: $LINK_DST is installed but netplan has no 'wifi0' - WiFi will NOT work after reboot!"
   fi
@@ -90,7 +90,7 @@ else
 fi
 
 # --- Storage: media disk mounted at ROOT_DIR/data/media, disk health monitoring ---
-# The media disk is an ext4 filesystem with the label "ezarr-media" (see server/README.md).
+# The media disk is an ext4 filesystem with the label "ezarr-media" (see server/setup.md).
 STORDIR="$EZARR_DIR/server/storage"
 ROOT_DIR="$({ grep -E '^ROOT_DIR=' "$EZARR_DIR/.env" || true; } | tail -n1 | cut -d= -f2- | sed -E "s/^[\"'](.*)[\"']\$/\1/")"
 [ -n "$ROOT_DIR" ] || { echo "!! ROOT_DIR missing in .env"; exit 1; }
@@ -128,7 +128,7 @@ if sudo blkid -L ezarr-media >/dev/null 2>&1; then
     # Never mount over existing files: they would be hidden (and the library would look different).
     if [ -n "$(sudo find "$MEDIA_DIR" -mindepth 1 -maxdepth 1 2>/dev/null | head -n1)" ]; then
       echo "!! $MEDIA_DIR is not empty - not mounting the media disk over it."
-      echo "!! Move its contents onto the disk first (see server/README.md)."
+      echo "!! Move its contents onto the disk first (see server/setup.md)."
     else
       sudo mkdir -p "$MEDIA_DIR"
       sudo systemctl start "$MOUNT_UNIT"
@@ -136,5 +136,5 @@ if sudo blkid -L ezarr-media >/dev/null 2>&1; then
     fi
   fi
 else
-  echo "No filesystem labeled 'ezarr-media' - skipping media disk mount (see server/README.md)"
+  echo "No filesystem labeled 'ezarr-media' - skipping media disk mount (see server/setup.md)"
 fi
