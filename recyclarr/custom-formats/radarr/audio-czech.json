@@ -1,0 +1,25 @@
+{
+  "trash_id": "371b7808b97a1fcef0ba9a6101d855f6",
+  "name": "Audio: Czech",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "Czech",
+      "implementation": "LanguageSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": 25
+      }
+    },
+    {
+      "name": "Czech tags",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\b(CZE?|czech|cesky|česky|dabing|CZ[ ._-]?dab(ing)?)\\b"
+      }
+    }
+  ]
+}

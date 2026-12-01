@@ -1,0 +1,154 @@
+# Recyclarr v8 config: prefer original audio, bonus for English/Czech audio.
+# Scores are a strong preference, not a hard block: dub-only releases are still
+# grabbed when nothing better exists, and upgraded when an original-audio release appears.
+# See README.md "Audio language preference".
+
+sonarr:
+  sonarr:
+    base_url: http://sonarr:8989
+    api_key: !env_var SONARR_API_KEY
+
+    quality_profiles:
+      - name: Any
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_score: 300
+      - name: SD
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_score: 300
+      - name: HD-720p
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_score: 300
+      - name: HD-1080p
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_score: 300
+      - name: Ultra-HD
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_score: 300
+      - name: HD - 720p/1080p
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_score: 300
+
+    custom_formats:
+      # Original language missing / dub-only release: strong penalty
+      - trash_ids:
+          - ae575f95ab639ba5d15f663bf019e3e8 # Language: Not Original
+          - 9c14d194486c4014d422adc64092d794 # Dubs Only
+        score: -1000
+        assign_scores_to:
+          - name: Any
+          - name: SD
+          - name: HD-720p
+          - name: HD-1080p
+          - name: Ultra-HD
+          - name: HD - 720p/1080p
+      # Anime release with original + English audio
+      - trash_ids:
+          - 418f50b10f1907201b6cfdf881f467b7 # Anime Dual Audio
+        score: 100
+        assign_scores_to:
+          - name: Any
+          - name: SD
+          - name: HD-720p
+          - name: HD-1080p
+          - name: Ultra-HD
+          - name: HD - 720p/1080p
+      # Multi-audio release, English or Czech audio (local CFs in custom-formats/)
+      - trash_ids:
+          - 7ba05c6e0e14e793538174c679126996 # MULTi
+          - 64044dc10a085898f9cc22bdc8464595 # Audio: English
+          - e181a6e39b1d8318018b96597110945c # Audio: Czech
+        score: 50
+        assign_scores_to:
+          - name: Any
+          - name: SD
+          - name: HD-720p
+          - name: HD-1080p
+          - name: Ultra-HD
+          - name: HD - 720p/1080p
+
+radarr:
+  radarr:
+    base_url: http://radarr:7878
+    api_key: !env_var RADARR_API_KEY
+
+    quality_profiles:
+      - name: Any
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_score: 300
+      - name: SD
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_score: 300
+      - name: HD-720p
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_score: 300
+      - name: HD-1080p
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_score: 300
+      - name: Ultra-HD
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_score: 300
+      - name: HD - 720p/1080p
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_score: 300
+
+    custom_formats:
+      # Original language missing / dub-only release: strong penalty
+      - trash_ids:
+          - d6e9318c875905d6cfb5bee961afcea9 # Language: Not Original
+          - b23eae459cc960816f2d6ba84af45055 # Dubs Only
+        score: -1000
+        assign_scores_to:
+          - name: Any
+          - name: SD
+          - name: HD-720p
+          - name: HD-1080p
+          - name: Ultra-HD
+          - name: HD - 720p/1080p
+      # Anime release with original + English audio
+      - trash_ids:
+          - 4a3b087eea2ce012fcc1ce319259a3be # Anime Dual Audio
+        score: 100
+        assign_scores_to:
+          - name: Any
+          - name: SD
+          - name: HD-720p
+          - name: HD-1080p
+          - name: Ultra-HD
+          - name: HD - 720p/1080p
+      # Multi-audio release, English or Czech audio (local CFs in custom-formats/)
+      - trash_ids:
+          - 4b900e171accbfb172729b63323ea8ca # MULTi
+          - 3934b8a8bc0a268730b5b3e21a4c0adc # Audio: English
+          - 371b7808b97a1fcef0ba9a6101d855f6 # Audio: Czech
+        score: 50
+        assign_scores_to:
+          - name: Any
+          - name: SD
+          - name: HD-720p
+          - name: HD-1080p
+          - name: Ultra-HD
+          - name: HD - 720p/1080p

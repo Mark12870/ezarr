@@ -1,0 +1,11 @@
+# Recyclarr v8 settings: local custom formats (Audio: English / Audio: Czech)
+# in addition to the TRaSH Guides ones. Paths are inside the container.
+resource_providers:
+  - name: ezarr-sonarr
+    type: custom-formats
+    service: sonarr
+    path: /config/custom-formats/sonarr
+  - name: ezarr-radarr
+    type: custom-formats
+    service: radarr
+    path: /config/custom-formats/radarr

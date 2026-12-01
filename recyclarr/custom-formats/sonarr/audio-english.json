@@ -1,0 +1,16 @@
+{
+  "trash_id": "64044dc10a085898f9cc22bdc8464595",
+  "name": "Audio: English",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "English",
+      "implementation": "LanguageSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": 1
+      }
+    }
+  ]
+}
