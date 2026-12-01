@@ -1,7 +1,7 @@
 # Recyclarr v8 config: prefer original audio, bonus for English/Czech audio.
 # Scores are a strong preference, not a hard block: dub-only releases are still
 # grabbed when nothing better exists, and upgraded when an original-audio release appears.
-# See README.md in this folder.
+# See audio-language.md in this folder.
 
 sonarr:
   sonarr:
