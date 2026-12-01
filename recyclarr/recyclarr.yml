@@ -9,6 +9,32 @@ sonarr:
     api_key: !env_var SONARR_API_KEY
 
     quality_profiles:
+      # Default for all series: prefers 1080p, falls back to lower qualities when
+      # there's no 1080p release. Top = most preferred. Cutoff is Bluray-1080p,
+      # because Sonarr won't move to a higher quality once the cutoff is met
+      # (that blocked e.g. WEB-720p dub -> 1080p dual audio).
+      - name: 1080p preferred
+        min_format_score: -5000   # dub-only releases (-2000) are still allowed
+        upgrade:
+          allowed: true
+          until_quality: Bluray-1080p
+          until_score: 300
+        quality_sort: top
+        qualities:
+          - name: Bluray-1080p
+          - name: WEB 1080p
+            qualities: [WEBDL-1080p, WEBRip-1080p]
+          - name: HDTV-1080p
+          - name: Bluray-720p
+          - name: WEB 720p
+            qualities: [WEBDL-720p, WEBRip-720p]
+          - name: HDTV-720p
+          - name: Bluray-576p
+          - name: Bluray-480p
+          - name: WEB 480p
+            qualities: [WEBDL-480p, WEBRip-480p]
+          - name: DVD
+          - name: SDTV
       - name: Any
         min_format_score: -5000   # dub-only releases (-2000) are still allowed
         upgrade:
@@ -47,6 +73,7 @@ sonarr:
           - 9c14d194486c4014d422adc64092d794 # Dubs Only
         score: -1000
         assign_scores_to:
+          - name: 1080p preferred
           - name: Any
           - name: SD
           - name: HD-720p
@@ -58,6 +85,7 @@ sonarr:
           - 418f50b10f1907201b6cfdf881f467b7 # Anime Dual Audio
         score: 100
         assign_scores_to:
+          - name: 1080p preferred
           - name: Any
           - name: SD
           - name: HD-720p
@@ -71,6 +99,7 @@ sonarr:
           - e181a6e39b1d8318018b96597110945c # Audio: Czech
         score: 50
         assign_scores_to:
+          - name: 1080p preferred
           - name: Any
           - name: SD
           - name: HD-720p

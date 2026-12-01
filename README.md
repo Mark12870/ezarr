@@ -21,6 +21,8 @@ Host-level config for the Ubuntu server (systemd units etc.) lives in [`server/`
 | Audio: English | +50 | local, `recyclarr/custom-formats/` |
 | Audio: Czech | +50 | local, `recyclarr/custom-formats/` |
 
+Series use the Sonarr profile **1080p preferred** (also created by Recyclarr): 1080p first, falling back to 720p/480p/SD when no 1080p release exists (no 4K). It upgrades until Bluray-1080p, because Sonarr won't move to a higher quality once the cutoff is met, so a low cutoff blocks e.g. a WEB-720p dub → 1080p dual audio upgrade.
+
 This is a strong preference, not a hard block. Every quality profile has a minimum score of -5000, so a dub-only release is still grabbed when it's the only option. Upgrades are allowed up to a score of 300, so it's replaced once an original-audio release appears.
 
 Setup:
