@@ -44,8 +44,17 @@ install_if_changed() {  # <src> <dst> <mode>
   fi
 }
 
-# Ethernet optional: safe on its own (the boot just stops waiting for the ethernet link).
+# Ethernet DHCP + optional: safe on its own (the boot just stops waiting for the ethernet link).
 install_if_changed "$NETDIR/90-ezarr.yaml" "$YAML_DST" 600
+
+# Ethernet + WiFi in the same LAN: each interface answers ARP only for its own address.
+# Harmless with WiFi only, so it is applied right away.
+ARP_DST=/etc/sysctl.d/60-ezarr-arp.conf
+if ! sudo cmp -s "$NETDIR/60-ezarr-arp.conf" "$ARP_DST"; then
+  sudo install -m 644 -o root -g root "$NETDIR/60-ezarr-arp.conf" "$ARP_DST"
+  sudo sysctl -q -p "$ARP_DST"
+  echo "Installed $ARP_DST"
+fi
 
 # The rename to wifi0 is only safe if the server's netplan already configures "wifi0",
 # otherwise WiFi would have no config after reboot. Only top-level keys are read (no secrets printed).

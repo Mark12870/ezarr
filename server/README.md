@@ -18,13 +18,22 @@ Install everything with:
 | `systemd/ezarr-backup.timer` | `/etc/systemd/system/` | Triggers the backup daily at 03:30, before the update (catches up after downtime) |
 | `apt/20auto-upgrades` | `/etc/apt/apt.conf.d/` | Automatic daily security updates (unattended-upgrades, Ubuntu default), no automatic reboots |
 | `network/10-ezarr-wifi.link` | `/etc/systemd/network/` | Fixed WiFi interface name `wifi0` (PCI-based `wlp<N>s0` names change when hardware is added). Installed only if netplan defines `wifi0`. |
-| `network/90-ezarr.yaml` | `/etc/netplan/` (mode 600) | Overlay: onboard ethernet `optional`, so the boot doesn't wait for it when no cable is connected. Merged with the server's own netplan files. |
+| `network/90-ezarr.yaml` | `/etc/netplan/` (mode 600) | Overlay: onboard ethernet gets IPv4 via DHCP and is `optional`, so the boot doesn't wait for it when no cable is connected. With a cable, its route wins over WiFi (metric 100 vs 600), so WiFi is only a backup. Merged with the server's own netplan files. |
+| `network/60-ezarr-arp.conf` | `/etc/sysctl.d/` | Ethernet and WiFi share one LAN: each interface answers ARP only for its own address, so traffic for the cable's address never arrives over WiFi. |
 | `network/wait-online-wifi.conf` | `/etc/systemd/system/systemd-networkd-wait-online.service.d/50-ezarr-wifi.conf` | Boot waits (max 60 s) for `wifi0`, so Docker starts with network. Netplan itself only waits for wired links. |
 | `storage/media.mount` | `/etc/systemd/system/<escaped ROOT_DIR/data/media>.mount` | Mounts the media disk (ext4, label `ezarr-media`) at `ROOT_DIR/data/media`. Installed only if a filesystem with that label exists; never mounts over a non-empty folder. |
 | `storage/docker-wait-media.conf` | `/etc/systemd/system/docker.service.d/50-ezarr-media.conf` | Docker starts only with the media disk mounted, so containers never see an empty library. |
 | `smartd/smartd.conf` | `/etc/smartd.conf` (package `smartmontools`) | Disk health monitoring: short self-test daily 02:00, long self-test Saturday 03:00, temperature warnings. Findings in `journalctl -u smartmontools`. |
 
 Network changes are not applied live (the interface rename would drop the connection); reboot after installing.
+
+### Cable + WiFi
+
+The server's main address should belong to the cable: reserve it in the router's DHCP for the
+ethernet MAC address, so WiFi gets a different address and only serves as a backup. Order that
+keeps the connection: run `./server/install.sh`, change the reservation in the router, reboot.
+If the address doesn't answer after the reboot, find both of the server's addresses in the
+router's client list.
 
 ### Media disk
 
